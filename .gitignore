@@ -1,0 +1,14 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Local dumps / scratch
+*.bak
+*.sql.bak
+backups/
+.temp/
+
+# OS
+.DS_Store
+Thumbs.db
