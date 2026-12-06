@@ -1,13 +1,21 @@
-# Smart Factory — cloud copy (Supabase)
+# Smart Factory — cloud copy
 
-Supabase project that mirrors the MongoDB data of the Smart Factory
-Quality & Inventory Ecosystem (BBN31704 / BBN31804).
+[![Version](https://img.shields.io/github/v/tag/SyafiqAdam-03/smart-factory-cloud?label=version&color=0e8a16)](https://github.com/SyafiqAdam-03/smart-factory-cloud/tags)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-3ECF8E?logo=supabase&logoColor=white)](#)
+
+Supabase project that mirrors the MongoDB data of the **Smart Factory Quality
+& Inventory Ecosystem**, a UTHM final-year project (BBN31704 / BBN31804).
 
 **This is a copy, not the source of truth.** MongoDB on the IRIV is
 authoritative. If the cloud is wrong, rebuild it from Mongo — never the
 other way round.
 
-```
+> **Part of a three-repository project**
+> [`smart-factory-nodered`](https://github.com/SyafiqAdam-03/smart-factory-nodered) ·
+> [`smart-factory-local`](https://github.com/SyafiqAdam-03/smart-factory-local) ·
+> [`smart-factory-cloud`](https://github.com/SyafiqAdam-03/smart-factory-cloud)
+
+```text
 IRIV: MongoDB  --(supabase.js, on every write)-->  Supabase tables
                                                 + storage bucket
 ```
@@ -136,6 +144,11 @@ These belong to teammates and must not be modified or dropped:
 |---|---|
 | `schema.sql` | **the original file**, restored 2026-12-06 from the project source (`smart-factory/backend/schema.sql`, dated 2026-11-10), byte-for-byte. Creates missing tables only; does not migrate columns. |
 | `indexes.sql` | optional indexes for the API's queries. Idempotent, RLS-neutral. |
-| `docs/` | runbook notes, incident log |
+| `.gitignore` | keeps keys, dumps and local tooling out of the repo |
 
 No keys, no `.env`, no connection strings in this repository.
+
+## Versioning
+
+Releases are tagged `vMAJOR.MINOR.PATCH`; the history is in
+[CHANGELOG.md](CHANGELOG.md).
