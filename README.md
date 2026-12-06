@@ -68,12 +68,48 @@ bash ~/check.sh
 
 ## Row-level security
 
-RLS is currently **OFF** on `deliveries` — it was enabled once, then
-someone disabled it. Four unknown empty tables also exist in the project.
+`schema.sql` ends by enabling RLS on all five tables — that is the original
+author's intent, and it is what the file does if you run it.
 
-Do not re-enable RLS until the team has confirmed who created those tables
-and who disabled it. The intended design is that the apps never touch
-Supabase at all, only the API.
+On the live project, though, RLS on `deliveries` was enabled once and then
+**switched off by an unknown person**, and four unknown empty tables exist
+there. So re-running `schema.sql` will change the current state.
+
+That is safe for the API, which connects with the `service_role` key and
+therefore bypasses RLS. It is **not** safe if anything else reads these
+tables with the anon key. Confirm with the team first.
+`indexes.sql` never touches RLS and is safe to run at any time.
+
+## Table names collide with the teammates' schema
+
+The Flutter app repository ships its own Supabase schema at
+`smart_factory_app/supabase/schema.sql` (582 lines). It also defines
+`public.deliveries`, `public.inspections` and `public.audit_logs`, with
+completely different columns:
+
+| | This repo (IRIV mirror) | Teammates' app schema |
+|---|---|---|
+| `deliveries` PK | `mongo_id text` | `id uuid default gen_random_uuid()` |
+| delivery number | `batch_no` | `batch_number` |
+| item | `product_name`, `product_type` | `material`, `material_code`, `material_specs` |
+| `inspections` PK | `mongo_id text` | `id uuid default gen_random_uuid()` |
+
+A Postgres schema cannot hold both shapes under one name. If the IRIV's
+`SUPABASE_URL` points at the same project the app uses, then every
+`supabase.js` upsert fails with *"column mongo_id does not exist"*, the
+record stays `synced:false`, and `POST /api/sync/retry` never clears it.
+**It fails quietly** — `sync()` catches the error and only logs a warning.
+
+**Status: unresolved.** Before demoing, open the IRIV's
+`~/smart-factory/backend/.env` and the app's `.env.local` side by side in an
+editor and compare only the project reference in each URL. Do not paste the
+keys anywhere. Then decide one of:
+
+1. Give the IRIV mirror its own Supabase project (cleanest), or
+2. Rename the mirror tables, e.g. `iriv_deliveries`, and update `map` in
+   `backend/supabase.js` to match.
+
+Do not solve it by dropping the teammates' tables.
 
 ## Tables that are NOT ours
 
@@ -95,7 +131,8 @@ These belong to teammates and must not be modified or dropped:
 
 | File | Purpose |
 |---|---|
-| `schema.sql` | table definitions, safe to re-run (creates missing only) |
+| `schema.sql` | **the original file**, restored 2026-12-06 from the project source (`smart-factory/backend/schema.sql`, dated 2026-11-10), byte-for-byte. Creates missing tables only; does not migrate columns. |
+| `indexes.sql` | optional indexes for the API's queries. Idempotent, RLS-neutral. |
 | `docs/` | runbook notes, incident log |
 
 No keys, no `.env`, no connection strings in this repository.
