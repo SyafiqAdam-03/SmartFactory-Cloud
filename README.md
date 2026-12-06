@@ -100,16 +100,19 @@ A Postgres schema cannot hold both shapes under one name. If the IRIV's
 record stays `synced:false`, and `POST /api/sync/retry` never clears it.
 **It fails quietly** — `sync()` catches the error and only logs a warning.
 
-**Status: unresolved.** Before demoing, open the IRIV's
-`~/smart-factory/backend/.env` and the app's `.env.local` side by side in an
-editor and compare only the project reference in each URL. Do not paste the
-keys anywhere. Then decide one of:
+**Status: resolved 2026-12-06 — they are separate projects.** The IRIV
+mirrors into its own Supabase project; the teammates' app and dashboard use
+a different one. There is no collision today and the sync is unaffected.
 
-1. Give the IRIV mirror its own Supabase project (cleanest), or
-2. Rename the mirror tables, e.g. `iriv_deliveries`, and update `map` in
-   `backend/supabase.js` to match.
+The risk only appears if the two are ever merged, or if someone runs the
+app's `schema.sql` against the IRIV project. Don't. If the mirror ever has to
+share a project, rename its tables (e.g. `iriv_deliveries`) and update `map`
+in `backend/supabase.js` to match — never drop the teammates' tables.
 
-Do not solve it by dropping the teammates' tables.
+**Consequence worth remembering:** because the projects are separate, the
+Flutter app and the React dashboard cannot see IRIV data by reading Supabase.
+They have to call the IRIV API. That is the whole point of the handover
+documents, and it is the work that remains.
 
 ## Tables that are NOT ours
 
