@@ -7,7 +7,7 @@ Supabase project that mirrors the MongoDB data of the **Smart Factory Quality
 & Inventory Ecosystem**, a UTHM final-year project (BBN31704 / BBN31804).
 
 **This is a copy, not the source of truth.** MongoDB on the IRIV is
-authoritative. If the cloud is wrong, rebuild it from Mongo — never the
+authoritative. If the cloud is wrong, rebuild it from Mongo never the
 other way round.
 
 > **Part of a three-repository project**
