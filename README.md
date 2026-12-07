@@ -51,7 +51,7 @@ The newer `sb_secret_...` keys gave "violates row-level security" errors
 with supabase-js ~2.45 on Node 18.
 
 Supabase has announced that legacy keys will be retired in early 2027.
-Migrating needs a newer Node and supabase-js — a separate job, not a
+Migrating needs a newer Node and supabase-js a separate job, not a
 5-minute change on this device.
 
 Never commit the key. It lives only in the IRIV's `backend/.env`.
