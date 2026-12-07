@@ -20,6 +20,13 @@ IRIV: MongoDB  --(supabase.js, on every write)-->  Supabase tables
                                                 + storage bucket
 ```
 
+## System architecture
+
+![System architecture](docs/workflow.svg)
+
+The end-to-end workflow, including the quality gate, the photo upload path and
+the role matrix, is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
 ## Project facts
 
 - Region: Tokyo, free plan.
